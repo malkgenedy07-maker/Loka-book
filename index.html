@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Happy 17th Birthday, Loka</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .box {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 750px;
+    }
+    .photo {
+      width: 240px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+    .keypad-side {
+      text-align: center;
+      width: 230px;
+    }
+    .display {
+      font-size: 24px;
+      letter-spacing: 8px;
+      background: #fdf2f8;
+      border: 2px solid #f472b6;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+      min-height: 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    button {
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #fbcfe8;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    .enter-btn {
+      background: #ec4899;
+      color: white;
+    }
+    .msg {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #db2777;
+      min-height: 20px;
+    }
+    #welcome {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+    #lockScreen {
+  background: #f8f5fb;
+  border-radius: 20px;
+}
+
+#lockScreen h3 {
+  color: #c86dd7;
+}
+
+#lockScreen .grid button {
+  background: linear-gradient(135deg, #f3a4e6 0%, #c86dd7 55%, #8b5cf6 100%) !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+#lockScreen .grid button:active {
+  transform: scale(0.96);
+  filter: brightness(0.92);
+}
+
+#lockScreen .enter-btn {
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+}
+#lockScreen.box {
+  max-width: 420px;
+  width: 92%;
+  flex-direction: column;
+  padding: 20px;
+  gap: 14px;
+}
+
+#lockScreen .photo {
+  width: 100% !important;
+  max-width: 280px;
+  height: 190px !important;
+}
+
+#lockScreen .keypad-side {
+  width: 100%;
+}
+
+#lockScreen .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+#lockScreen .grid button {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  font-size: 18px;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="box" id="lockScreen">
+<img src="https://i.ibb.co/wZPsn7WV/IMG-6676-1.jpg" class="photo" style="width: 200px; height: 240px; object-fit: cover; border-radius: 14px; display: block; background: #e8dce2;">
+ <p>كل لحظه عشناها سوا<br>ليها مكان خاص في القلب ✨</p>
+    <div class="keypad-side">
+      <h3>Enter Passcode</h3>
+      <div class="display" id="display"></div>
+      <div class="grid">
+        <button onclick="addNum('1')">1</button>
+        <button onclick="addNum('2')">2</button>
+        <button onclick="addNum('3')">3</button>
+        <button onclick="addNum('4')">4</button>
+        <button onclick="addNum('5')">5</button>
+        <button onclick="addNum('6')">6</button>
+        <button onclick="addNum('7')">7</button>
+        <button onclick="addNum('8')">8</button>
+        <button onclick="addNum('9')">9</button>
+        <button onclick="clearCode()">Clear</button>
+        <button onclick="addNum('0')">0</button>
+        <button class="enter-btn" onclick="checkCode()">Enter</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <div id="welcome">
+    <h1>Welcome! 🎉</h1>
+    <img src="https://i.ibb.co/p6vxsJJL/IMG-6675.jpg" alt="First Memory" style="width: 260px; height: 300px; object-fit: cover; border-radius: 14px; display: block; margin: 10px auto;">
+     /<div>
+
+  <script>
+    const SECRET = "1912";
+    let code = "";
+
+    function updateDisplay() {
+      document.getElementById("display").textContent = "•".repeat(code.length);
+    }
+
+    function addNum(n) {
+      if (code.length < 6) {
+        code += n;
+        updateDisplay();
+        document.getElementById("msg").textContent = "";
+      }
+    }
+
+    function clearCode() {
+      code = "";
+      updateDisplay();
+      document.getElementById("msg").textContent = "";
+    }
+
+    function checkCode() {
+      if (code === SECRET) {
+        window.location.href = "main.html";
+      } else {
+        document.getElementById("msg").textContent = "Wrong passcode! Try 1234";
+        code = "";
+        updateDisplay();
+      }
+    }
+  </script>
+
+</body>
+</html>

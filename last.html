@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Memories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #160d22, #2b193d, #120b1a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .music-btn {
+      background: #ff5e99;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .book {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(10px);
+    }
+    .memory-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #e7dcf5;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @keyframes pageTurn {
+  0% {
+    opacity: 0.25;
+    transform: perspective(900px) rotateY(-18deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+}
+
+.book.turning {
+  animation: pageTurn 0.45s ease;
+}
+    .book {
+  display: flex;
+  max-width: 820px;
+  width: 92%;
+  margin: 24px auto;
+  background: #fff8fa;
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+
+.book::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.page {
+  width: 50%;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page.left {
+  background: #ffffff;
+  align-items: center;
+}
+
+.page.left img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.page.right {
+  background: #fff4f7;
+  color: #2b1d28;
+  font-family: Georgia, serif;
+}
+
+.page.right h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.page.right p {
+  margin: 0 0 16px;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+#pageIndicator {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: auto;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 14px auto 30px;
+}
+
+.controls button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #ff4f8b;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (max-width: 680px) {
+  .book {
+    flex-direction: column;
+  }
+  .book::after {
+    display: none;
+  }
+  .page {
+    width: 100%;
+  }
+}
+.book {
+  perspective: 1600px;
+}
+
+.page.right {
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.page.right.flip-next {
+  animation: flipRightNext 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page.right.flip-prev {
+  animation: flipRightPrev 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes flipRightNext {
+  0% { transform: rotateY(0deg); box-shadow: inset 8px 0 18px rgba(0, 0, 0, 0.06); }
+  45% { transform: rotateY(-78deg); box-shadow: inset 24px 0 32px rgba(0, 0, 0, 0.22); }
+  100% { transform: rotateY(0deg); box-shadow: inset 8px 0 18px rgba(0, 0, 0, 0.06); }
+}
+
+@keyframes flipRightPrev {
+  0% { transform: rotateY(0deg); }
+  45% { transform: rotateY(65deg); box-shadow: inset 20px 0 28px rgba(0, 0, 0, 0.18); }
+  100% { transform: rotateY(0deg); }
+}
+.book {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.flip-leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: #fff4f7;
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+  border-radius: 0 16px 16px 0;
+}
+
+.flip-leaf.go-next {
+  animation: fullLeafNext 0.65s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+
+.flip-leaf.go-prev {
+  animation: fullLeafPrev 0.65s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+}
+@keyframes fullLeafNext {
+  0% { transform: rotateY(0deg); filter: brightness(1); }
+  49% { transform: rotateY(-90deg); filter: brightness(0.72); }
+  50% { transform: rotateY(-90deg); background: #ffffff; filter: brightness(0.85); }
+  100% { transform: rotateY(-180deg); background: #ffffff; filter: brightness(1); }
+}
+@keyframes fullLeafPrev {
+  0% { transform: rotateY(-180deg); background: #ffffff; }
+  50% { transform: rotateY(-90deg); filter: brightness(0.78); }
+  100% { transform: rotateY(0deg); background: #fff4f7; filter: brightness(1); }
+}
+    #memTitle {
+  color: #9d3b84 !important;
+}
+
+#memText,
+#pageIndicator {
+  color: #4a2c40 !important;
+  font-weight: 500;
+}
+.finale-letter {
+  width: 100%;
+  max-width: 720px;
+  margin: 36px auto 48px;
+  padding: 36px 32px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+.finale-title {
+  font-family: "Great Vibes", cursive;
+  color: #9d3b84 !important;
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+.finale-letter p {
+  color: #4a2c40 !important;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  margin: 0 0 16px;
+}
+.finale-signoff {
+  margin-top: 24px !important;
+  margin-bottom: 0 !important;
+  font-weight: 500;
+}
+
+</style>
+</head>
+<body>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶ Play Song</button>
+  <audio id="bgMusic" loop></audio>
+
+  <div class="book">
+  <div class="page left">
+    <img id="memImg" alt="Memory photo">
+  </div>
+  <div class="page right">
+    <h2 id="memTitle"></h2>
+    <p id="memText"></p>
+    <span id="pageIndicator"></span>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="prevBtn" onclick="prevPage()">&lt; Prev</button>
+  <div id="dots"></div>
+  <button id="nextBtn" onclick="nextPage()">Next &gt;</button>
+</div>
+
+  <script>
+  const pages = [
+  {
+    title: "Chapter 1 ✨",
+    text: "Happy 17th birthday, Loka! Turning seventeen looks so good on you, and I hope this new chapter brings you all the warmth, peace, and happiness your heart deserves. Every moment with you has a special kind of magic that stays with me long after the day ends.",
+    img:"https://i.postimg.cc/wjHYv7Yj/IMG-7558.jpg"
+      },
+    {
+    title: "Chapter 2 💕",
+    text: "Out of all the favorite moments I have collected over time, the ones with you are always at the very top. You have this effortless way of making ordinary days feel meaningful and turning simple hangouts into memories I never want to forget.",
+    img: "https://i.postimg.cc/xjB74qsd/IMG-5421.jpg"
+    },
+    {
+    title: "Chapter 3 🌸",
+    text: "There is always such a comforting, genuine vibe whenever you are around. Being near you feels easy and real, and I am so grateful for the kind of bond where you do not have to pretend or try too hard to feel understood.",
+    img:"https://i.postimg.cc/CMHN0174/IMG-5504.jpg" 
+    },
+    {
+    title: "Chapter 4 🤍",
+    text: "It is often the little moments—the quiet talks, the shared jokes, and the small details—that stay forever. Even when time moves fast and life gets busy, those little memories remind me how lucky I am to have you in my corner.",
+    img:"https://i.postimg.cc/vB1ZzcBR/IMG-7555.jpg"
+  },
+  {
+    title: "Chapter 5 ✨",
+    text: "You have carried main character energy since day one, with your own spirit, strength, and way of lighting up a room without even trying. Watching you grow into who you are today makes me excited for every single thing waiting for you next.",
+    img:"https://i.postimg.cc/DZsK0s0v/IMG-0791.jpg"
+  },
+  {
+    title: "Chapter 6 💖",
+    text: "From good laughs that catch us off guard to late talks that stretch longer than planned, some of my best memories exist because of you. Thank you for every time you listened, cheered me on, and made hard days feel a little lighter.",
+    img:"https://i.postimg.cc/XYXmXFD4/IMG-5494.jpg"
+  },
+  {
+    title: "Chapter 7 🌟",
+    text: "From good laughs that catch us off guard to late talks that stretch longer than planned, some of my best memories exist because of you. Thank you for every time you listened, cheered me on, and made hard days feel a little lighter.",
+    img:"https://i.postimg.cc/85khPdtm/IMG-5579.jpg"
+  },
+  {
+    title: "Chapter 8 🎂",
+    text: "Happy 17th birthday, Loka! May this year be full of growth, bright smiles, dreams coming closer, and days that make you proud of how far you have come. No matter what happens next, I will always be cheering for you and wishing you the very best.",
+    img:"https://i.postimg.cc/m23Qx23b/IMG-8113.jpg"
+  }          
+];
+ let index = 0;
+const memImg = document.getElementById("memImg");
+const memTitle = document.getElementById("memTitle");
+const memText = document.getElementById("memText"); 
+    function renderPage() {
+      const p = pages[index];
+      memImg.src = p.img;
+      memTitle.textContent = p.title;
+      memText.textContent = p.text;
+    }
+function animatePageTurn(dir) {
+  const book = document.querySelector(".book");
+  if (!book) return;
+
+  const oldLeaf = book.querySelector(".flip-leaf");
+  if (oldLeaf) oldLeaf.remove();
+
+  const leaf = document.createElement("div");
+  leaf.className = "flip-leaf " + (dir === "prev" ? "go-prev" : "go-next");
+  book.appendChild(leaf);
+
+  setTimeout(() => {
+    leaf.remove();
+  }, 580);
+}
+function nextPage() {
+  animatePageTurn("next");
+  index = (index + 1) % pages.length;
+  renderPage();
+}
+
+function prevPage() {
+  animatePageTurn("prev");
+  index = (index - 1 + pages.length) % pages.length;
+  renderPage();
+}
+
+
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+audio.src = "https://files.catbox.moe/7frkfw.mp3";
+    function toggleMusic() {
+      if (!audio.src) {
+        alert("Add your song link or audio file first!");
+        return;
+      }
+      if (!playing) {
+        audio.play();
+        musicBtn.textContent = "⏸ Pause Song";
+        playing = true;
+      } else {
+        audio.pause();
+        musicBtn.textContent = "▶ Play Song";
+        playing = false;
+      }
+    }
+  </script>
+  <section class="finale-letter" aria-label="Birthday Letter">
+  <h2 class="finale-title">Happy Birthday to my beautiful Loka! ♥</h2>
+  <p>
+    I honestly don’t know where to start because you mean so much to me. I’m so
+    grateful to have you in my life. You’re not just a friend, you’re like a
+    sister to me, someone I can laugh with, share my secrets with, and count on
+    no matter what.
+  </p>
+  <p>
+    I hope this year brings you endless happiness, beautiful memories,
+    success, and everything you’ve ever wished for. You deserve all the love
+    and happiness in the world.
+  </p>
+  <p>
+    I hope your smile never fades and that life always gives you reasons to be
+    happy. Thank you for being such a special person in my life. I love you more
+    than words can say. May all your dreams come true.
+  </p>
+  <p class="finale-signoff">Happy Birthday, my girl! ♥</p>
+</section>
+
+</body>
+</html>
